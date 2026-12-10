@@ -1,55 +1,14 @@
-# IST356 Project
+# IST356_Project
+Final project for IST 356
 
-This is an **empty project repository**. Fork it to start your IST356 project. It has the same development environment as the course repository and the assignments, so everything you used in class (Python, pandas, Streamlit, FastAPI, Playwright, Jupyter, pytest) is ready to go.
+This program scrapes a list of datasets from multiple pages from the website, "data.gov". The list of datasets are then compiled into a new and cleaned dataset with various columns (title, link, organization, last_updated, description, and dataset_resources). A user can enter this program in streamlit to access a dashboard in which they can search any word and get a dataframe of the resulting datasets that have the searched word in their title.
 
-**Project details, requirements, what to turn in, and the rubric are in the syllabus:**
-https://mafudge.github.io/ist356/syllabus.html#project
+To run this program, open streamlit.py and click "Streamlit Run: Current File" in the "Run and Debug" option on the VSCode activity bar.
 
-## Getting Started
+The data source used is "data.gov".
 
-1. Fork this repository to your own GitHub account.
-2. Open your fork in a GitHub Codespace, or clone it and choose **Reopen in Container** in VS Code (you need Docker Desktop). It uses the same `mafudge/ist356` image as the course.
-3. If your project needs a package the image doesn't have, add it to `requirements.txt`. It is installed when the container is created, or you can run `pip install -r requirements.txt` yourself.
+This project used AI for more complicated procedures such as figuring out how to scrape
+multiple pages at a time and getting assistance with creating the dashboard in streamlit, as
+well as fine tuning.
 
-## Folder Layout
 
-| Folder / File | What goes there |
-| --- | --- |
-| `code/` | Your project's Python code. `code/project.py` is a small example; replace it with your own. |
-| `tests/` | Your tests. `test_unit.py` and `test_smoke.py` are examples to copy. |
-| `cache/` | Files your programs save, such as data you download and the output of each pipeline step. |
-| `requirements.txt` | Any extra packages your project needs. |
-
-## Running Your Code
-
-These are the same launch configurations as the course repo. From the VS Code **Run and Debug** panel, open a file and choose:
-
-- **Python Debugger: Current File** runs the open file as a Python program.
-- **Streamlit Run: Current File** runs the open file as a Streamlit app.
-- **FastAPI Run: Current File** runs the open file as a FastAPI app with auto-reload.
-
-From a terminal, run the commands from the repository root:
-
-```bash
-python code/project.py
-streamlit run code/your_app.py
-```
-
-## Running Tests
-
-The tests work the same way as in the assignments. Use the **Testing** panel in VS Code, or run this from the repository root:
-
-```bash
-pytest tests
-```
-
-There are two kinds of example tests:
-
-- **Unit tests** (`tests/test_unit.py`) check one function at a time on small inputs you can work out by hand.
-- **Smoke tests** (`tests/test_smoke.py`) run a whole program and check that it finishes without crashing.
-
-`conftest.py` makes the modules in `code/` importable from your tests (`from project import word_count`). It also runs every test from the repository root, so paths like `cache/data.csv` work the same in your tests and your programs.
-
-## Your README
-
-When you turn in your project, replace this file with your own `README.md`. See the syllabus for what it must include.
