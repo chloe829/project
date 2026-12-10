@@ -1,74 +1,55 @@
 # IST356 Project
 
-## Project Expectations
+This is an **empty project repository**. Fork it to start your IST356 project. It has the same development environment as the course repository and the assignments, so everything you used in class (Python, pandas, Streamlit, FastAPI, Playwright, Jupyter, pytest) is ready to go.
 
-For the project you can do anything you want, provided it uses what we learned in the course. Here's a summary of what's expected:
+**Project details, requirements, what to turn in, and the rubric are in the syllabus:**
+https://mafudge.github.io/ist356/syllabus.html#project
 
-1. Python functions in modules with tests
+## Getting Started
 
-2. Streamlit for user interface
+1. Fork this repository to your own GitHub account.
+2. Open your fork in a GitHub Codespace, or clone it and choose **Reopen in Container** in VS Code (you need Docker Desktop). It uses the same `mafudge/ist356` image as the course.
+3. If your project needs a package the image doesn't have, add it to `requirements.txt`. It is installed when the container is created, or you can run `pip install -r requirements.txt` yourself.
 
-3. Pandas for data manipulation
+## Folder Layout
 
-4. Visualizations (seaborn, geopandas, folium, plotly express)
+| Folder / File | What goes there |
+| --- | --- |
+| `code/` | Your project's Python code. `code/project.py` is a small example; replace it with your own. |
+| `tests/` | Your tests. `test_unit.py` and `test_smoke.py` are examples to copy. |
+| `cache/` | Files your programs save, such as data you download and the output of each pipeline step. |
+| `requirements.txt` | Any extra packages your project needs. |
 
-5. APIs (cent.ischool-iot.net portal or any other API's of your choosing) and/or  
-Web Scraping using playwright if you cannot find an API.
+## Running Your Code
 
-Your grade is proportional to the number of expectations you complete with intentionality.
+These are the same launch configurations as the course repo. From the VS Code **Run and Debug** panel, open a file and choose:
 
-## What Type of Project Should I Do?
+- **Python Debugger: Current File** runs the open file as a Python program.
+- **Streamlit Run: Current File** runs the open file as a Streamlit app.
+- **FastAPI Run: Current File** runs the open file as a FastAPI app with auto-reload.
 
-Its up to you! Do you need some ideas? Consider building a data pipeline like we did in assignment 04/05/06 and then building a dashboard around the data using visualizations and streamlit.
+From a terminal, run the commands from the repository root:
 
-Break your pipeline up into separate python programs to perform each step similar to assignment 05 and 06.
+```bash
+python code/project.py
+streamlit run code/your_app.py
+```
 
+## Running Tests
 
-1. Extract data from API's / web scraping / or a dataset. Save the data to a file in your cache folder.
+The tests work the same way as in the assignments. Use the **Testing** panel in VS Code, or run this from the repository root:
 
-2. Transform the data into a format that is useful for your dashboard. Save the data to a file in your cache folder.
+```bash
+pytest tests
+```
 
-3. Load the data into a pandas and interact with it using streamlit and charts, graphs or maps.
+There are two kinds of example tests:
 
-4. part of your extract or transform steps you might need to write functions. Make sure you write tests for these functions, similar to what has been demonstrated in the class assignments.
+- **Unit tests** (`tests/test_unit.py`) check one function at a time on small inputs you can work out by hand.
+- **Smoke tests** (`tests/test_smoke.py`) run a whole program and check that it finishes without crashing.
 
+`conftest.py` makes the modules in `code/` importable from your tests (`from project import word_count`). It also runs every test from the repository root, so paths like `cache/data.csv` work the same in your tests and your programs.
 
-## I need more inspiration...
+## Your README
 
-Here's a place where you can find API's that might interest you:
-
-- Awesome Public API's: https://github.com/public-apis/public-apis
-- US Government API's: https://api.data.gov/
-- Portal of Public APIs: https://publicapis.dev/
-- Always welcome to use: https://cent.ischool-iot.net/
-
-
-Here's a suggestion for data sources / datasets of interest:
-
-- SU Library: https://researchguides.library.syr.edu/az/databases?t=8828
-- Data Catalog: https://data.world/datasets/free
-- Most cities have an open data portal, for example: https://opendata.cityofnewyork.us/
-- British Film Institute: https://www.bfi.org.uk/industry-data-insights
-- NASA Data, for example: https://www.earthdata.nasa.gov/
-- Sports Data: https://www.sports-reference.com/
-- US Government data: https://data.gov/
-- Google Dataset Search: https://datasetsearch.research.google.com/
-- Kaggle Datasets: https://www.kaggle.com/datasets
-- Awesome Public Datasets: https://github.com/smuthubabu/awesome-public-datasets
-
-
-## What am I turning in?
-
-Push your github repository to the github classroom assignment. When you are done. You can push multiple times, but the last push before the deadline is what will be graded.
-
-- Complete your project in the `code` folder and have your tests in the `tests` folder. Any files you save should be in the `cache` folder.
-- There is no graderbot here, so complete the `about-project.md` to explain what your project does and how I should run it. It's okay if I need to run a couple of Python programs.
-- Complete your `reflection.md` to reflect on what you learned, what you struggled with, and what you might do if you had more time with the project.
-
-## In summary
-
-It is important to me that I see "YOU" in your project. That means:
-
-- Share what you learned,
-- Do something that interests you,
-- Explain what you did and how it works!
+When you turn in your project, replace this file with your own `README.md`. See the syllabus for what it must include.
